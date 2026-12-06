@@ -1,5 +1,9 @@
 package use_case.analyze;
 
+import entity.DataPoint;
+import entity.TimeSeries;
+
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -48,6 +52,38 @@ public class AnalyzeOutputData {
         this.maxYear = maxYear;
         this.maxValue = maxValue;
         this.growthRate = growthRate;
+    }
+
+    /**
+     * Builds the output data for a non-empty time series, computing its summary statistics.
+     * Used by Analyze Indicator and by Load Analysis (which shows a saved series the same way).
+     *
+     * @param series a non-empty time series
+     * @return the output data
+     * @throws IllegalStateException if the series is empty
+     */
+    public static AnalyzeOutputData from(TimeSeries series) {
+        List<Integer> years = new ArrayList<>();
+        List<Double> values = new ArrayList<>();
+        for (DataPoint point : series.getPoints()) {
+            years.add(point.getYear());
+            values.add(point.getValue());
+        }
+        DataPoint min = series.min();
+        DataPoint max = series.max();
+        Double growthRate = series.hasGrowthRate() ? series.averageAnnualGrowthRate() : null;
+
+        return new AnalyzeOutputData(
+                series.getCountry().getCode(),
+                series.getCountry().getName(),
+                series.getIndicator().getCode(),
+                series.getIndicator().getName(),
+                series.getIndicator().getUnit(),
+                years, values,
+                series.mean(), series.median(),
+                min.getYear(), min.getValue(),
+                max.getYear(), max.getValue(),
+                growthRate);
     }
 
     public String getCountryCode() {
