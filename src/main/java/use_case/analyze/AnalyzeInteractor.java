@@ -1,14 +1,11 @@
 package use_case.analyze;
 
-import entity.DataPoint;
 import entity.Indicator;
 import entity.IndicatorCatalog;
 import entity.TimeSeries;
 import use_case.DataAccessException;
 
 import java.time.Year;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 
 /**
@@ -80,7 +77,7 @@ public class AnalyzeInteractor implements AnalyzeInputBoundary {
             return;
         }
 
-        presenter.prepareSuccessView(toOutputData(series));
+        presenter.prepareSuccessView(AnalyzeOutputData.from(series));
     }
 
     private Integer parseYear(String text) {
@@ -96,29 +93,5 @@ public class AnalyzeInteractor implements AnalyzeInputBoundary {
         } catch (NumberFormatException e) {
             return null;
         }
-    }
-
-    private AnalyzeOutputData toOutputData(TimeSeries series) {
-        List<Integer> years = new ArrayList<>();
-        List<Double> values = new ArrayList<>();
-        for (DataPoint point : series.getPoints()) {
-            years.add(point.getYear());
-            values.add(point.getValue());
-        }
-        DataPoint min = series.min();
-        DataPoint max = series.max();
-        Double growthRate = series.hasGrowthRate() ? series.averageAnnualGrowthRate() : null;
-
-        return new AnalyzeOutputData(
-                series.getCountry().getCode(),
-                series.getCountry().getName(),
-                series.getIndicator().getCode(),
-                series.getIndicator().getName(),
-                series.getIndicator().getUnit(),
-                years, values,
-                series.mean(), series.median(),
-                min.getYear(), min.getValue(),
-                max.getYear(), max.getValue(),
-                growthRate);
     }
 }

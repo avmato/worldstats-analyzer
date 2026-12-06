@@ -11,7 +11,10 @@ public class Main {
         SwingUtilities.invokeLater(() -> {
             JFrame frame = new AppBuilder()
                     .addAnalyzeView()
+                    .addSavedAnalysesView()
                     .addAnalyzeUseCase()
+                    .addSaveAnalysisUseCase()
+                    .addLoadAnalysisUseCase()
                     .build();
             frame.setVisible(true);
         });

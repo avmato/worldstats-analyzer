@@ -185,17 +185,15 @@ a file data access class in the data-access layer (Use Case 2).
 | Entities + tests                       | ✅ Done         |
 | World Bank API data access + tests     | ✅ Done         |
 | Use Case 1: Analyze Indicator + tests  | ✅ Done         |
-| Use Case 2: Save and Load Analysis     | ⏳ In progress  |
+| Use Case 2: Save and Load Analysis     | ✅ Done         |
+| File data access (JSON) + tests        | ✅ Done         |
 
 ---
 
 ## Design Diagrams
 
-### UML Class Diagram
-*(PlantUML source to be added in `docs/`.)*
-
-### Sequence Diagrams
-*(One per MVP use case, to be added in `docs/`.)*
+The UML class diagram and one sequence diagram per MVP use case are in
+[`docs/diagrams.md`](docs/diagrams.md) (Mermaid, rendered by GitHub).
 
 ---
 
@@ -218,12 +216,16 @@ src/main/java/
     DataAccessException
     analyze/         Use Case 1 (Mehmet): interactor, input/output boundaries, data objects,
                      data access interface
-    save_analysis/   Use Case 2 (Elif)
-    load_analysis/   Use Case 2 (Elif)
+    save_analysis/   Use Case 2 (Elif): save interactor, boundaries, data objects, data access interface
+    load_analysis/   Use Case 2 (Elif): list/open interactor, boundaries, data objects,
+                     data access interface
   interface_adapter/ ViewModel, ViewManagerModel
     analyze/         AnalyzeController, AnalyzePresenter, AnalyzeState, AnalyzeViewModel
-  data_access/       WorldBankDataAccessObject (API); file data access for Use Case 2
-  view/              ViewManager, AnalyzeView (has addActionButton(...) for a "Save Analysis" button)
+    save_analysis/   SaveAnalysisController, SaveAnalysisPresenter, SaveAnalysisState, SaveAnalysisViewModel
+    load_analysis/   LoadAnalysisController, LoadAnalysisPresenter, SavedAnalysesState,
+                     SavedAnalysesViewModel
+  data_access/       WorldBankDataAccessObject (API), FileAnalysisDataAccessObject (JSON file)
+  view/              ViewManager, AnalyzeView, SaveAnalysisButton, SavedAnalysesView
   app/               Main, AppBuilder
 src/test/java/       unit tests (goal: 100% line coverage of entity and use_case)
 ```
