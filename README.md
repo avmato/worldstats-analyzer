@@ -206,6 +206,21 @@ To run the tests with a coverage report: `mvn test`, then open `target/site/jaco
 
 ---
 
+## Code Quality
+
+- **Checkstyle:** our style rules are in [`checkstyle.xml`](checkstyle.xml) (imports, naming, braces,
+  whitespace, line length, Javadoc on public types, and common bugs such as `equals` without
+  `hashCode`). Run it locally with `mvn checkstyle:check`.
+- **Continuous integration:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every pull
+  request and on `main`: it builds the project, runs all unit tests with a JaCoCo coverage report,
+  and runs Checkstyle. A pull request is only merged when this check is green.
+- **Pull requests and reviews:** all work after the initial setup goes through a pull request that
+  the other team member reviews before merging (see the Pull requests tab).
+- **Tests:** unit tests cover every interactor, the entities and both data access classes
+  (goal: 100% line coverage of the entity and use case layers).
+
+---
+
 ## Notes
 
 ### Package structure (Clean Architecture)
