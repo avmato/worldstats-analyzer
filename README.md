@@ -122,7 +122,7 @@ and its unit tests.
 - **Methods:** getters, `equals`/`hashCode` (by code)
 
 ### Indicator
-- **Instance variables:** `code: String` (e.g. "NY.GDP.MKTP.CD"), `name: String`, `unit: String`
+- **Instance variables:** `code: String` (e.g. "SP.DYN.LE00.IN"), `name: String`, `unit: String`
 - **Methods:** getters
 
 ### DataPoint
@@ -163,7 +163,7 @@ The health and wellbeing indicators the application supports (`all()`, `findByCo
   `https://api.worldbank.org/v2/country?format=json&per_page=400`
   (entries whose `region.value` is `"Aggregates"`, such as "World", are filtered out).
 - Getting the yearly values of an indicator for a country (Use Case 1):
-  `https://api.worldbank.org/v2/country/{countryCode}/indicator/{indicatorCode}?format=json&date={start}:{end}&per_page=100`
+  `https://api.worldbank.org/v2/country/{countryCode}/indicator/{indicatorCode}?format=json&date={start}:{end}&per_page=200`
 - The JSON response is an array: element `[0]` holds paging information and element `[1]` holds
   the data points, each with `date` (the year) and `value` (may be `null`).
 - All API calls are made by a data access class in the data-access layer, behind an interface
